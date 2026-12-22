@@ -1,14 +1,14 @@
 # Customer brief: P1 Phone Line Lab (Toneline)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Add-on to a finished build
 
 **Customer:** Alarm contractors, building owners and telecom resellers moving alarm panels off copper phone lines
 
-**Their pain:** "The alarm line passed the dial-tone test, but the panel's signals don't reach the central station."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "The alarm line passed the dial-tone test, but the panel's signals don't reach the central station."
 
-**Evidence:** Line backed by a URL. Vault entry `niches/telecom-resellers/pots-line-replacement/fix.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Line backed by a URL. Research vault entry `niches/telecom-resellers/pots-line-replacement/fix.md`.
 
 ## What changes in the build
 
@@ -29,7 +29,7 @@ Digit error rate per codec path, measured when built. Theory says μ-law keeps D
 
 > An alarm line can pass a dial-tone test and still fail, because a compressed voice path keeps the dial tone and mangles the panel's DTMF report. Here is my digit error table per codec.
 
-## Before saying it in public
+## Limits and guardrails
 
 - The vault gives no count of failed alarm lines, so quote no failure rate.
 - The source is a vendor announcement about POTS replacement. Don't say any named vendor has the fault.

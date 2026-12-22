@@ -2,13 +2,13 @@
 
 Checks whether alarm-panel tones survive the trip over a VoIP line.
 
-P1 of the voice AI study track: **Phone Line Lab**. Private repo.
+P1 of a 20-build voice AI portfolio: **Phone Line Lab**. Written with Claude Code; `CLAUDE.md` holds the rules the agent follows.
 
 **Customer:** Alarm contractors, building owners and telecom resellers moving alarm panels off copper phone lines.
 
-**Their pain:** "The alarm line passed the dial-tone test, but the panel's signals don't reach the central station."
+**The problem, in their words** (paraphrased from research notes): "The alarm line passed the dial-tone test, but the panel's signals don't reach the central station."
 
-**Status:** Built: the P1 core (demo, deck, tests). The alarm-tone add-on in docs/BRIEF.md is not built yet and needs the user's go.
+**Status:** Built: the P1 core (demo, deck, 75 passing tests). The alarm-tone add-on in docs/BRIEF.md is not built yet.
 
 ## Run it
 
@@ -19,7 +19,7 @@ From this folder, once it is built:
 ./vl -m pytest p01_phoneline -q
 ```
 
-`./vl` runs the shared voicelab environment on 8 of the 16 cores at low priority.
+`./vl` runs the shared environment of the study-track workspace on 8 of the 16 cores at low priority. Outside that workspace, use any Python 3.12 environment with numpy, scipy, torch (CPU) and the packages in `requirements-extra.txt`.
 
 ## Read more
 
@@ -27,3 +27,7 @@ From this folder, once it is built:
 - `docs/SPEC.md`: the full project spec from the roadmap.
 - Deck: `../../study-track/tours/p01.html`
 - `CLAUDE.md`: the rules the building agent follows.
+
+## Licence
+
+Code and docs: MIT (see `LICENSE`). Third-party data and anything derived from it keep their own licences, listed in `NOTICE.md`.
