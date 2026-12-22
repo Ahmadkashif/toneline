@@ -1,0 +1,22 @@
+$ .venv/bin/python -m p01_phoneline phoneline p01_phoneline/samples/voice_48k.wav p01_phoneline/outputs/voice_phone.wav
+
+== phoneline: voice_48k.wav (48000 Hz, 6.03 s), codec g711, inject none ==
+note: mic: peak -6.6 dBFS, RMS -25.6 dBFS, 0 samples at full scale
+stage                  Hz     format       kbps   SNR dB  measured against
+---------------------  -----  -----------  -----  ------  ------------------------------
+1 mic capture          48000  PCM16        768.0     inf  intended signal (before int16)
+2 ASR copy 48k->16k    16000  PCM16        256.0   57.19  scipy resample_poly of 1
+3 phone band 48k->8k    8000  PCM16        128.0   43.43  scipy resample_poly of 1
+4 g711 bytes            8000  8-bit codes   64.0   37.27  stage 3 (codec noise)
+5 frames 20 ms base64   8000  JSON text    148.8     inf  stage 4 (302 messages)
+6 decoded at agent      8000  float            -   37.27  stage 3
+7 back to 16k for ASR  16000  PCM16        256.0    7.68  clean 16k copy (no phone line)
+
+== Where the dB went (stage 7 vs the clean 16 kHz copy) ==
+energy of the clean 16k copy above 4 kHz           15.68 %
+band loss alone (16k vs 16k->8k->16k, no codec)    7.69 dB SNR
+codec + frames + faults alone (vs that copy)       37.36 dB SNR
+processing time, stages 1-7 (checks excluded)      116.29 ms
+real-time factor (processing / audio)              0.02
+wrote p01_phoneline/outputs/voice_phone.wav (16000 Hz)
+saved p01_phoneline/outputs/phoneline.png

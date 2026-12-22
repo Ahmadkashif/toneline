@@ -1,0 +1,19 @@
+$ .venv/bin/python -m p01_phoneline resample
+
+== Resampling voice_48k.wav (48000 Hz, 6.03 s) ==
+to Hz  L/M  taps  samples  seconds  ms    SNR vs resample_poly dB  % input energy above new Nyquist
+-----  ---  ----  -------  -------  ----  -----------------------  --------------------------------
+16000  1/3    61    96400    6.025  76.2                    57.19                              0.07
+ 8000  1/6   121    48200    6.025  24.7                    43.43                             15.83
+wrote outputs/voice_<rate>k.wav for each rate (listen to them)
+
+== Same answer, two ways (48000 -> 8000 Hz) ==
+max |resample_simple - resample|                   0.0e+00
+multiplies: up-filter-down (K x N x L)             34993200
+multiplies: polyphase (K / L x outputs)            5832200
+time: up-filter-down vs polyphase                  23.3 ms vs 66.8 ms
+
+== Does upsampling 8 kHz back to 16 kHz restore the lost band? ==
+energy above 4 kHz, 16 kHz version                 15.682 %
+energy above 4 kHz, 8k -> 16k version              0.42902 %
+saved p01_phoneline/outputs/resample_compare.png

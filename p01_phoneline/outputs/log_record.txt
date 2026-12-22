@@ -1,0 +1,4 @@
+$ .venv/bin/python -m p01_phoneline record
+cannot record: PortAudio library not found.
+Install it with: sudo apt install libportaudio2   (then run this command again)
+Every step also works with the sample voice: p01_phoneline/samples/voice_48k.wav

@@ -1,0 +1,10 @@
+$ .venv/bin/python -m p01_phoneline spectro p01_phoneline/samples/voice_48k.wav --sr 16000 --n-fft 400 --hop 160 --out p01_phoneline/outputs/spec_voice.png
+
+== Spectrogram of p01_phoneline/samples/voice_48k.wav ==
+sample rate                                        16000 Hz
+duration                                           6.03 s
+window / hop                                       25.0 ms / 10.0 ms
+bins x frames                                      (201, 603)
+bin spacing                                        40.00 Hz
+dynamic range shown                                80.00 dB
+saved p01_phoneline/outputs/spec_voice.png

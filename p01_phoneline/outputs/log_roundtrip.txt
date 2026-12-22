@@ -1,0 +1,29 @@
+$ .venv/bin/python -m p01_phoneline roundtrip
+
+== Reading p01_phoneline/samples/voice_48k.wav ==
+sample rate                                        48000 Hz
+samples                                            289200
+duration                                           6.03 s
+int16 codes at samples 184707..184710              [-15392, -15318, -15056, -14638]
+the same codes as little-endian bytes              e0 c3 2a c4 30 c5 d2 c6
+as floats (code / 32768)                           [-0.469727, -0.467468, -0.459473, -0.446716]
+max |ours - soundfile|                             0.0e+00
+peak level                                         -6.56 dBFS
+RMS level                                          -25.65 dBFS
+clipped samples (|x| >= 0.999)                     0
+
+== Round trips ==
+int16 -> float -> int16, codes that changed        0 of 65536
+write WAV -> read WAV, codes that changed          0 of 289200
+
+== float -> int16 at the edges ==
+float in  int16 (clip)  int16 (no clip: wraps)
+--------  ------------  ----------------------
+-1.00000        -32768                  -32768
+-0.50000        -16384                  -16384
+ 0.00000             0                       0
+ 0.50000         16384                   16384
+ 0.99997         32767                   32767
+ 1.00000         32767                  -32768
+ 1.20000         32767                  -26214
+saved p01_phoneline/outputs/waveform.png

@@ -1,0 +1,20 @@
+$ .venv/bin/python -m p01_phoneline timing
+
+== Time per transform (ms, best of repeats, cpu clock) ==
+N      naive DFT ms  our FFT ms  np.fft ms  DFT / FFT
+-----  ------------  ----------  ---------  ---------
+   64         0.237       0.521      0.008       0.5x
+  128         0.953       1.081      0.009       0.9x
+  256         3.254       2.411      0.010       1.3x
+  512        11.950       4.243      0.013       2.8x
+ 1024        56.552       8.630      0.018       6.6x
+ 2048       249.871      17.933      0.031      13.9x
+ 4096       950.955      40.970      0.067      23.2x
+ 8192      4000.881      80.839      0.136      49.5x
+16384     16355.264     155.620      0.305     105.1x
+
+== log-log slopes, fitted for N >= 2^8 ==
+slope (naive DFT)                                  2.06
+slope (our FFT)                                    1.03
+slope (np.fft)                                     0.84
+saved p01_phoneline/outputs/fft_timing.png

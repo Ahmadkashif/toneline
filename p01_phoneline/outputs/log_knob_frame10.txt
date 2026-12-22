@@ -1,0 +1,25 @@
+$ .venv/bin/python -m p01_phoneline bitrate --frame-ms 10
+
+== Bitrate = sample rate x bits per sample x channels ==
+format                   Hz     bits  ch  kbps     bytes/s
+-----------------------  -----  ----  --  -------  -------
+G.711 mu-law (phone)      8000     8   1    64.00     8000
+PCM16 8 kHz mono          8000    16   1   128.00    16000
+PCM16 16 kHz mono (ASR)  16000    16   1   256.00    32000
+PCM16 24 kHz mono (TTS)  24000    16   1   384.00    48000
+PCM16 48 kHz mono (mic)  48000    16   1   768.00    96000
+PCM16 48 kHz stereo      48000    16   2  1536.00   192000
+
+== One 10 ms frame ==
+format                   samples  bytes  base64 chars  frames/s  base64 kbps
+-----------------------  -------  -----  ------------  --------  -----------
+G.711 mu-law (phone)          80     80           108       100        86.40
+PCM16 8 kHz mono              80    160           216       100       172.80
+PCM16 16 kHz mono (ASR)      160    320           428       100       342.40
+PCM16 24 kHz mono (TTS)      240    480           640       100       512.00
+
+== Twilio-shaped JSON message for one mu-law frame ==
+JSON text per message                              264 bytes
+messages per second                                100
+JSON text per second                               211.20 kbps (one direction)
+overhead vs raw 64 kbps mu-law                     230.00 %

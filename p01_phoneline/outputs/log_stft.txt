@@ -1,0 +1,14 @@
+$ .venv/bin/python -m p01_phoneline stft
+
+== STFT of libri_652-129742-0000.flac at 16000 Hz (96400 samples) ==
+n_fft / win_length / hop                           400 / 400 / 160 samples
+window length                                      25.00 ms
+hop                                                10.00 ms
+bin spacing fs / n_fft                             40.00 Hz
+frames predicted 1 + floor(N / hop)                603
+our STFT shape (engine matrix)                     (201, 603) in 269.1 ms
+librosa.stft shape                                 (201, 603)
+max |ours - librosa|                               7.54e-15
+max |ours - scipy.signal.stft x sum(w)|            7.54e-15
+1 kHz test tone peaks at bin                       25 = 1000.00 Hz
+istft(stft(x)) SNR (stretch)                       309.58 dB

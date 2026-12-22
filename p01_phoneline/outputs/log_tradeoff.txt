@@ -1,0 +1,8 @@
+$ .venv/bin/python -m p01_phoneline tradeoff
+
+== Time vs frequency resolution at 16 kHz (hop = n_fft / 4) ==
+n_fft  window ms  bin spacing Hz  hop ms  chirp frames
+-----  ---------  --------------  ------  ------------
+  128       8.00          125.00    2.00          1001
+ 2048     128.00            7.81   32.00            63
+saved p01_phoneline/outputs/stft_tradeoff.png

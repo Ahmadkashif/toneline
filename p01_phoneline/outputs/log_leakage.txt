@@ -1,0 +1,21 @@
+$ .venv/bin/python -m p01_phoneline leakage
+
+== One sine, N = 64 samples, bins 0..32 ==
+sine at bin  window  peak bin  % energy outside peak+-1  level 10 bins away dB
+-----------  ------  --------  ------------------------  ---------------------
+      10.00  rect          10                      0.00                 -240.0
+      10.00  hann          10                      0.00                 -240.0
+      10.50  rect          11                     14.06                  -23.8
+      10.50  hann          10                      2.01                  -67.1
+
+== Which bin does 1 kHz land in? (16 kHz, n_fft 400) ==
+bin spacing fs / N                                 40.00 Hz
+peak bin                                           25
+peak bin frequency                                 1000.00 Hz
+
+== Two tones: 1010 Hz at 0 dB and 1520 Hz at -60 dB (bin 38) ==
+window  level at bin 38 dB  leakage alone at bin 38 dB  quiet tone visible?
+------  ------------------  --------------------------  -------------------
+rect                 -34.9                       -34.7  no
+hann                 -59.0                       -78.9  yes
+saved p01_phoneline/outputs/leakage.png

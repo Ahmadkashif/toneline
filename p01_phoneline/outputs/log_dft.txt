@@ -1,0 +1,29 @@
+$ .venv/bin/python -m p01_phoneline dft
+
+== The Fourier matrix, N = 64 ==
+shape                                              (64, 64)
+F[1, 1] = exp(-2 pi i / N)                         0.9952-0.0980j
+max |F^H F - N I|                                  1.15e-14
+max |dft(x) - np.fft.fft(x)|, N = 256              2.07e-14
+max |idft(dft(x)) - x|, N = 256                    3.14e-15
+
+== X[k] is a dot product: x = cos(2 pi 5 n / 64) ==
+X[5] from dft()                                    32.0000-0.0000i
+sum_n x[n] exp(-2 pi i 5 n / N) by hand            32.0000
+X[59] (the mirror bin)                             32.0000
+largest |X[k]| anywhere else                       1.02e-14
+same for a sine: X[5]                              -0.0000-32.0000i
+
+== Parseval: energy is the same in time and frequency ==
+sum |x[n]|^2                                       56.592632
+(1/N) sum |X[k]|^2                                 56.592632
+
+== Rebuild 2.048 s of speech from its k largest bins (of 16385) ==
+k bins kept  % of bins  SNR dB, one 2 s DFT  SNR dB, same % per 32 ms frame
+-----------  ---------  -------------------  ------------------------------
+         50       0.31                 0.55                            1.13
+        500       3.05                 2.55                            4.27
+       2000      12.21                 5.93                            9.54
+       8000      48.83                15.38                           22.44
+wrote outputs/topk_<k>.wav for each k (listen to them)
+saved p01_phoneline/outputs/fourier_matrix.png

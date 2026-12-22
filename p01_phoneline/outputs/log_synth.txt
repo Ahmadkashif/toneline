@@ -1,0 +1,13 @@
+$ .venv/bin/python -m p01_phoneline synth
+
+== Signals at 48000 Hz (freq 440.0 Hz where it applies) ==
+kind    samples  seconds  peak dBFS  RMS dBFS  strongest bin Hz  bin spacing Hz  file
+------  -------  -------  ---------  --------  ----------------  --------------  ----------------
+sine      48000     1.00      -6.02     -9.03            439.45            1.46  synth_sine.wav
+square    48000     1.00      -6.02     -6.02            439.45            1.46  synth_square.wav
+vowel     48000     1.00      -6.02    -11.96            439.45            1.46  synth_vowel.wav
+chirp     48000     1.00      -6.02     -9.03           7438.48            1.46  synth_chirp.wav
+noise     48000     1.00      -6.50    -19.99          15002.93            1.46  synth_noise.wav
+speech   120960     2.52      -3.00    -14.65            140.62            0.73  synth_speech.wav
+files are in p01_phoneline/outputs
+saved p01_phoneline/outputs/synth.png

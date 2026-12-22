@@ -1,0 +1,13 @@
+$ .venv/bin/python -m p01_phoneline griffinlim
+
+== Griffin-Lim on 3 s of speech, n_fft 512, hop 128 ==
+iteration  spectral convergence
+---------  --------------------
+        1                 0.619
+        2                 0.370
+        4                 0.299
+        8                 0.250
+       16                 0.195
+       32                 0.138
+wrote griffinlim.wav (phase recovered) and zero_phase.wav (phase thrown away): listen to both
+saved p01_phoneline/outputs/griffinlim.png

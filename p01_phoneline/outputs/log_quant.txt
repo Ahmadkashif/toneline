@@ -1,0 +1,26 @@
+$ .venv/bin/python -m p01_phoneline quant
+
+== Full-scale sine at 997.0 Hz, 48 kHz, 1 s ==
+bits  levels  step      amplitude  measured SNR dB  6.02N+1.76 dB  diff dB
+----  ------  --------  ---------  ---------------  -------------  -------
+   4      16  1.25e-01    0.87500            25.09          25.84    -0.75
+   6      64  3.12e-02    0.96875            37.80          37.88    -0.09
+   8     256  7.81e-03    0.99219            49.95          49.93     0.02
+  10    1024  1.95e-03    0.99805            62.00          61.97     0.03
+  12    4096  4.88e-04    0.99951            74.02          74.01     0.02
+  14   16384  1.22e-04    0.99988            86.06          86.05     0.01
+  16   65536  3.05e-05    0.99997            98.07          98.09    -0.02
+
+== Speech: voice_48k.wav (peak -6.6 dBFS, RMS -25.6 dBFS) ==
+bits  speech SNR dB
+----  -------------
+   4           6.32
+   6          16.58
+   8          27.44
+  10          39.30
+  12          51.35
+  14          62.91
+  16            inf
+wrote speech_4bit.wav: the same speech rounded to 4 bits (listen to it)
+wrote speech_8bit.wav: the same speech rounded to 8 bits (listen to it)
+saved p01_phoneline/outputs/quant_snr.png

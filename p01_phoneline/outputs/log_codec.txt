@@ -1,0 +1,20 @@
+$ .venv/bin/python -m p01_phoneline codec
+
+== 8-bit codecs on voice_48k.wav at 8 kHz ==
+peak dBFS  RMS dBFS  codec                 SNR dB  codes used  entropy bits
+---------  --------  --------------------  ------  ----------  ------------
+       -3     -22.5  linear8                30.55         142          4.67
+       -3     -22.5  mulaw                  37.76         234          7.59
+       -3     -22.5  g711                   37.43         232          7.54
+                     mu-law minus linear8    7.22
+      -30     -49.5  linear8                 6.42           8          0.87
+      -30     -49.5  mulaw                  32.38          97          5.23
+      -30     -49.5  g711                   28.81          95          5.09
+                     mu-law minus linear8   25.96
+wrote outputs/codec_<codec>_<level>dB.wav (boosted back to -3 dBFS peak so you can hear the noise)
+
+== Is decode(encode(x)) monotonic on a ramp from -1 to +1? ==
+linear8                                            yes
+mulaw                                              yes
+g711                                               yes
+saved p01_phoneline/outputs/mulaw_vs_linear.png

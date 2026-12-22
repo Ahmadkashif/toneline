@@ -1,0 +1,22 @@
+$ .venv/bin/python -m p01_phoneline alias
+
+== A 5000 Hz tone sampled at 48000 Hz, converted to 8000 Hz ==
+new Nyquist frequency fs/2                         4000.00 Hz
+predicted alias |f - fs*round(f/fs)|               3000.00 Hz
+naive (keep every 6th): strongest frequency        3000.00 Hz
+naive: level there                                 0.00 dB
+filtered (hann, 121 taps): level there             -58.15 dB
+alias attenuation, filtered vs naive               58.15 dB
+
+== Folding: tones at 48000 Hz, naive decimation to 8000 Hz ==
+input Hz  predicted Hz  measured Hz  status
+--------  ------------  -----------  -------
+    1000          1000      1000.00  ok
+    3000          3000      3000.00  ok
+    3900          3900      3900.39  ok
+    4100          3900      3900.39  ALIASED
+    5000          3000      3000.00  ALIASED
+    7000          1000      1000.00  ALIASED
+    9000          1000      1000.00  ALIASED
+   11000          3000      3000.00  ALIASED
+saved p01_phoneline/outputs/alias.png

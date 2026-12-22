@@ -1,0 +1,20 @@
+$ .venv/bin/python -m p01_phoneline g711
+
+== G.711 mu-law bytes for a few int16 samples ==
+int16 in  byte  bits      sign  segment  mantissa  decoded  error
+--------  ----  --------  ----  -------  --------  -------  -----
+       0  0xFF  11111111  pos         0         0        0      0
+       1  0xFF  11111111  pos         0         0        0     -1
+     100  0xF2  11110010  pos         0        13      104      4
+    1000  0xCE  11001110  pos         3         1      988    -12
+   -1000  0x4E  01001110  neg         3         1     -988     12
+    8000  0xA0  10100000  pos         5        15     7932    -68
+   32767  0x80  10000000  pos         7        15    32124   -643
+  -32768  0x00  00000000  neg         7        15   -32124    644
+
+== Encoder vs ffmpeg -c:a pcm_mulaw on all 65,536 int16 values ==
+g711_ulaw_encode: bytes that differ                0
+g711_ulaw_encode_classic: bytes that differ        851
+decoder vs ffmpeg on all 256 bytes: values that differ 0
+voice_48k.wav at 8 kHz (48200 samples): bytes that differ 0
+ffmpeg command used: ffmpeg -f s16le -ar 8000 -ac 1 -i in.raw -c:a pcm_mulaw -f mulaw out.ul

@@ -1,0 +1,18 @@
+$ .venv/bin/python -m p01_phoneline samples
+
+== Sample audio in p01_phoneline/samples ==
+file                         Hz     seconds  source
+---------------------------  -----  -------  -------------------------------------------------
+fsdd_7_jackson_0.wav          8000     0.43  FSDD digit recording
+libri_1272-128104-0000.flac  16000     5.86  LibriSpeech dev-clean (original FLAC)
+libri_2412-153947-0002.flac  16000     6.59  LibriSpeech dev-clean (original FLAC)
+libri_6313-66125-0001.flac   16000     4.50  LibriSpeech dev-clean (original FLAC)
+libri_652-129742-0000.flac   16000     6.03  LibriSpeech dev-clean (original FLAC)
+synth_voice_48k.wav          48000     2.52  synth.speechlike(), seed 7
+voice_48k.wav                48000     6.03  LibriSpeech 652-129742-0000, upsampled 16k -> 48k
+LibriSpeech dev-clean (CC BY 4.0, https://www.openslr.org/12)
+652-129742-0000 ASPARAGUS SALAD COOK THE ASPARAGUS IN SALTED WATER DRAIN AND CHILL
+1272-128104-0000 MISTER QUILTER IS THE APOSTLE OF THE MIDDLE CLASSES AND WE ARE GLAD TO WELCOME HIS GOSPEL
+2412-153947-0002 ON MY RETURN I PURPOSELY AVOIDED LOOKING INTO IT UNTIL I HAD SENT BACK MY LAST REVISES TO THE PRINTER
+6313-66125-0001 LOOKS LIKE A CLUMP OF BUSHES DOWN THERE BUT I AIN'T SURE CAN YOU MAKE IT OUT
+FSDD (CC BY-SA 4.0, https://github.com/Jakobovski/free-spoken-digit-dataset): 7_jackson_0.wav = the digit 7 spoken by speaker 'jackson'

@@ -1,0 +1,24 @@
+$ .venv/bin/python -m p01_phoneline frames
+
+== voice_48k.wav as Twilio-shaped media messages (20 ms frames) ==
+mu-law bytes (1 byte per sample at 8 kHz)          48200
+messages                                           302
+bytes per payload                                  160
+base64 characters per payload                      216 (formula 4 * ceil(160 / 3) = 216)
+JSON bytes per message                             372
+JSON text for the whole clip                       114188 bytes = 151.2 kbps
+message #11:
+{
+  "event": "media",
+  "sequenceNumber": "12",
+  "media": {
+    "track": "inbound",
+    "chunk": "11",
+    "timestamp": "200",
+    "payload": "dnV2d3V1dXV1dXRzdXR1dXV1c3R0c3Jyc3Nyc3Nzc3Nzc3NxcnJxc3NycnJzc3N1dXV1dHR0dXZ3eHd3d3d2dnZ2d3h4dnd3d3h3eHh4eXl6e3p6eXp6ent7e3l6enp7e3x7e3p6e3t7ent7fHx7fHx8fX1+fX19e3x8e3t7ent7e3l4eXl5eXl5eXp6eXh5eHh5eXl4eHl6eXl3d3Z2dw=="
+  },
+  "streamSid": "MZ00000000000000000000000000000000"
+}
+bytes after unpacking == bytes before              True
+padding bytes added to the last frame              120
+wrote p01_phoneline/outputs/frames.jsonl
